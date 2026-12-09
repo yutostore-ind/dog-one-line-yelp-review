@@ -9,12 +9,16 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const line =
   "One star: the vacuum ate my favourite sock, screamed for an hour, and still left crumbs. I give it one star only because it can't eat stars.";
 
-// The gate requires 1–200 characters of UTF-8 text, not only whitespace.
+// The gate requires 1–200 characters of UTF-8 text, not only whitespace,
+// and the judge requires the review to stay one line.
 const MAX_ENTRY_CHARS = 200;
 if (line.length < 1 || line.length > MAX_ENTRY_CHARS || !line.trim()) {
   throw new Error(
     `entry line must be 1-${MAX_ENTRY_CHARS} characters, got ${line.length}`,
   );
+}
+if (line.includes("\n") || line.includes("\r")) {
+  throw new Error("entry line must stay one line");
 }
 
 mkdirSync("/output", { recursive: true });
